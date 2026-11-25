@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum ByeByeSection: CaseIterable, Hashable, Identifiable {
+enum ByeByeSection: Hashable, Identifiable {
     case home, settings, about
 
     static let main: [ByeByeSection] = [.home, .settings]
@@ -23,7 +23,6 @@ enum ByeByeSection: CaseIterable, Hashable, Identifiable {
         }
     }
 
-    /// iOS 26+: icon-only (Liquid Glass / prominent). iOS 18: Label with title.
     @ViewBuilder
     func aboutTabLabel(selected: Bool) -> some View {
         if #available(iOS 26.0, *) {

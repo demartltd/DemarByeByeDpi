@@ -5,7 +5,7 @@ struct SettingsActionButton: View {
     let title: String
     let subtitle: String
     var showsChevron: Bool = false
-    var action: (() -> Void)?
+    var action: (() -> Void)? = nil
 
     var body: some View {
         Group {

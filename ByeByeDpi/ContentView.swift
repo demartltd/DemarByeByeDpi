@@ -21,7 +21,6 @@ struct ContentView: View {
         .task { await appState.bootstrap() }
     }
 
-    /// iOS 27+: `.prominent` detaches trailing tab. iOS 18…26: `.search` did that.
     private var aboutTabRole: TabRole {
         if #available(iOS 27.0, *) { .prominent } else { .search }
     }
@@ -43,9 +42,9 @@ struct ContentView: View {
         case .home:
             HomeView(appState: appState, isActive: active)
         case .settings:
-            SettingsView(appState: appState, isActive: active)
+            SettingsView(isActive: active)
         case .about:
-            AboutView(appState: appState, isActive: active)
+            AboutView(isActive: active)
         }
     }
 }

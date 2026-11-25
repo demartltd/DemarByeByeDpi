@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Large circular power toggle — visual shell (no connection logic yet).
 struct MainToggleButton: View {
     var isOn: Bool = false
     var onTap: (() -> Void)?

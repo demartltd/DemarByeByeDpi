@@ -1,0 +1,15 @@
+{
+  "originHash" : "dc02cb3b81d4d61389c940650033aad816f294de6650eeaf4bb70125b66c08ae",
+  "pins" : [
+    {
+      "identity" : "tun2sockskit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/EbrahimTahernejad/Tun2SocksKit.git",
+      "state" : {
+        "revision" : "3f67c36463e4714c6f26307583bcd2248088b1a3",
+        "version" : "5.14.4"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -13,25 +13,54 @@ struct HomeView: View {
             }
         }
         .background(Color.byeByeSurface.ignoresSafeArea())
+        .task(id: isActive) {
+            guard isActive else { return }
+            await appState.runHomeThroughputSampling()
+        }
     }
 
     private var activeContent: some View {
-        VStack(spacing: 0) {
+        let speedLine =
+            "↓ \(ThroughputFormatter.kilobytesPerSecond(appState.downloadBps)) "
+            + "↑ \(ThroughputFormatter.kilobytesPerSecond(appState.uploadBps))"
+
+        return VStack(spacing: 0) {
             Text("ByeByeDpi")
                 .font(.byeByeTitleLarge)
                 .foregroundStyle(Color.byeByeOnSurface)
                 .frame(maxWidth: .infinity)
 
-            // Android/VPN HomeScreen: Spacer weight 1.25 above / 1 below center block.
             HomeWeightedCenter {
-                MainToggleButton(isOn: false, onTap: {})
+                VStack(spacing: 12) {
+                    MainToggleButton(
+                        isOn: appState.isConnected,
+                        onTap: appState.isBusy ? nil : {
+                            Task { await appState.toggleTunnel() }
+                        }
+                    )
+
+                    if appState.isConnected {
+                        Text(speedLine)
+                            .font(.byeByeBodyMedium)
+                            .foregroundStyle(Color.byeByeOnSurfaceVariant)
+                            .monospacedDigit()
+                    }
+
+                    if let error = appState.lastError {
+                        Text(error)
+                            .font(.byeByeBodySmall)
+                            .foregroundStyle(Color.byeByeError)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
+                    }
+                }
             }
         }
         .padding(16)
     }
 }
 
-/// Flex space above/below content split 1.25 : 1 (parity Demar VPN / Android).
+/// Vertical bias 1.25 : 1 (parity Demar VPN).
 private struct HomeWeightedCenter: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         proposal.replacingUnspecifiedDimensions()

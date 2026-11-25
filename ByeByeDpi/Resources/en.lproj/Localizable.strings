@@ -1,19 +1,17 @@
-/* Tab titles */
 "Home" = "Home";
 "Settings" = "Settings";
 "About" = "About";
-
-/* Home */
 "Connected" = "Connected";
-
-/* Settings */
 "Connection and app settings" = "Connection and app settings";
 "App settings" = "App settings";
-"Connection and feature status" = "Connection and feature status";
-"Support" = "Support";
-"Ask a question or get help with the app" = "Ask a question or get help with the app";
-"Documents" = "Documents";
-"Terms of use and privacy" = "Terms of use and privacy";
-
-/* About */
-"About placeholder" = "About — coming soon";
+"DPI strategy and DNS" = "DPI strategy and DNS";
+"Strategy" = "Strategy";
+"DPI strategy" = "DPI strategy";
+"Command-line arguments" = "Command-line arguments";
+"DNS" = "DNS";
+"RF-1 (disorder/split)" = "RF-1 (disorder/split)";
+"RF-2 (oob/auto)" = "RF-2 (oob/auto)";
+"Custom CLI" = "Custom CLI";
+"Darwin drops -S / -f / -Y. RF presets already omit them." = "Darwin drops -S / -f / -Y. RF presets already omit them.";
+"Local ByeDpi SOCKS proxy with Packet Tunnel DPI bypass." = "Local ByeDpi SOCKS proxy with Packet Tunnel DPI bypass.";
+"License: GNU GPLv3" = "License: GNU GPLv3";
