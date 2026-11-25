@@ -1,0 +1,19 @@
+/* Tab titles */
+"Home" = "Home";
+"Settings" = "Settings";
+"About" = "About";
+
+/* Home */
+"Connected" = "Connected";
+
+/* Settings */
+"Connection and app settings" = "Connection and app settings";
+"App settings" = "App settings";
+"Connection and feature status" = "Connection and feature status";
+"Support" = "Support";
+"Ask a question or get help with the app" = "Ask a question or get help with the app";
+"Documents" = "Documents";
+"Terms of use and privacy" = "Terms of use and privacy";
+
+/* About */
+"About placeholder" = "About — coming soon";

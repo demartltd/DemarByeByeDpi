@@ -1,0 +1,19 @@
+/* Tab titles */
+"Home" = "Главная";
+"Settings" = "Настройки";
+"About" = "О приложении";
+
+/* Home */
+"Connected" = "Подключено";
+
+/* Settings */
+"Connection and app settings" = "Подключение и настройки приложения";
+"App settings" = "Настройки приложения";
+"Connection and feature status" = "Подключение и статус функций";
+"Support" = "Поддержка";
+"Ask a question or get help with the app" = "Задать вопрос или получить помощь";
+"Documents" = "Документы";
+"Terms of use and privacy" = "Условия использования и конфиденциальность";
+
+/* About */
+"About placeholder" = "О приложении — скоро";

@@ -1,0 +1,25 @@
+.DS_Store
+.venv/
+.vscode/
+.idea/
+
+# Release secrets
+scripts/.env
+scripts/AuthKey_*.p8
+
+# Xcode / build
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+timeline.xctimeline
+playground.xcworkspace
+
+# SwiftPM local
+.swiftpm/
