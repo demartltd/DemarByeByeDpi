@@ -1,4 +1,4 @@
-# ByeByeDpi (Apple)
+# Demar ByeDpi (Apple)
 
 iOS-клиент [ByeDpi](https://github.com/hufrea/byedpi): локальный SOCKS5 с DPI-desync через Packet Tunnel.
 
@@ -14,12 +14,12 @@ Apps → NEPacketTunnel → Tun2SocksKit → ByeDpi SOCKS5 → Internet
 
 Аналог [Android ByeByeDPI](https://github.com/romanvht/ByeByeDPI). В NE нельзя bind на `127.0.0.1` — extension слушает LAN IP / `0.0.0.0`.
 
-## RF-пресеты
+## RU-пресеты
 
 CLI из [инструкции для РФ](https://docs.google.com/document/d/10JLL8iMcxlCCo4GWJ7rF8jHxYIvZ1_0Gb7ZHE_qtcWQ), без `-S` / `-f` / `-Y` (на Darwin их нет).
 
-- **RF-1** (дефолт) — disorder / split / tlsrec  
-- **RF-2** — oob + auto  
+- **RU-1** (дефолт) — disorder / split / tlsrec  
+- **RU-2** — oob + auto  
 - **Custom CLI** — своя строка; Linux-only флаги вырезаются  
 
 Аргументы: [byedpi README](https://github.com/hufrea/byedpi/blob/main/README.md).

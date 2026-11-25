@@ -1,4 +1,5 @@
 import Foundation
+import NetworkExtension
 
 @MainActor
 @Observable
@@ -9,6 +10,7 @@ final class AppState {
 
     private let tunnel = TunnelService()
 
+    var tunnelStatus: NEVPNStatus { tunnel.status }
     var isConnected: Bool { tunnel.isConnected }
     var isBusy: Bool { tunnel.isBusy }
 

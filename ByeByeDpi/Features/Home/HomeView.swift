@@ -4,6 +4,9 @@ struct HomeView: View {
     @Bindable var appState: AppState
     let isActive: Bool
 
+    @State private var preset = TunnelConfig.preset
+    @State private var showStrategyPicker = false
+
     var body: some View {
         Group {
             if isActive {
@@ -15,7 +18,12 @@ struct HomeView: View {
         .background(Color.byeByeSurface.ignoresSafeArea())
         .task(id: isActive) {
             guard isActive else { return }
+            preset = TunnelConfig.preset
             await appState.runHomeThroughputSampling()
+        }
+        .strategyPicker(isPresented: $showStrategyPicker, current: preset) { next in
+            TunnelConfig.preset = next
+            preset = next
         }
     }
 
@@ -25,26 +33,28 @@ struct HomeView: View {
             + "↑ \(ThroughputFormatter.kilobytesPerSecond(appState.uploadBps))"
 
         return VStack(spacing: 0) {
-            Text("ByeByeDpi")
+            Text("Demar ByeDpi")
                 .font(.byeByeTitleLarge)
                 .foregroundStyle(Color.byeByeOnSurface)
                 .frame(maxWidth: .infinity)
 
             HomeWeightedCenter {
-                VStack(spacing: 12) {
+                VStack(spacing: 0) {
                     MainToggleButton(
-                        isOn: appState.isConnected,
-                        onTap: appState.isBusy ? nil : {
+                        status: appState.tunnelStatus,
+                        onTap: {
                             Task { await appState.toggleTunnel() }
                         }
                     )
-
-                    if appState.isConnected {
-                        Text(speedLine)
-                            .font(.byeByeBodyMedium)
-                            .foregroundStyle(Color.byeByeOnSurfaceVariant)
-                            .monospacedDigit()
-                    }
+                    Spacer().frame(height: 20)
+                    StrategyLabel(preset: preset) { showStrategyPicker = true }
+                        .fixedSize()
+                        .frame(maxWidth: .infinity)
+                    Spacer().frame(height: 6)
+                    Text(speedLine)
+                        .font(.byeByeBodyMedium)
+                        .foregroundStyle(Color.byeByeOnSurfaceVariant)
+                        .monospacedDigit()
 
                     if let error = appState.lastError {
                         Text(error)
@@ -52,11 +62,42 @@ struct HomeView: View {
                             .foregroundStyle(Color.byeByeError)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 24)
+                            .padding(.top, 8)
                     }
                 }
             }
         }
         .padding(16)
+    }
+}
+
+private struct StrategyLabel: View {
+    let preset: StrategyPreset
+    let onTap: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: 0) {
+                CountryFlagView(code: preset.countryCode, emoji: preset.flagEmoji)
+                Spacer().frame(width: 10)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(preset.shortTitle)
+                        .font(.byeByeTitleMedium)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color.byeByeOnSurface)
+                        .lineLimit(1)
+                    Text(preset.subtitle)
+                        .font(.byeByeBodySmall)
+                        .foregroundStyle(Color.byeByeOnSurfaceVariant)
+                        .lineLimit(1)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .fixedSize(horizontal: true, vertical: false)
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 }
 

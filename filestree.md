@@ -1,4 +1,4 @@
-# ByeByeDpi (Apple) — структура
+# Demar ByeDpi (Apple) — структура
 
 ```
 LICENSE
@@ -11,15 +11,18 @@ ByeByeDpi/
 ├── Resources/{en,ru}.lproj/Localizable.strings
 ├── Components/
 │   ├── MainToggleButton.swift
-│   └── SettingsActionButton.swift
+│   ├── SettingsActionButton.swift
+│   ├── CountryFlagView.swift
+│   └── ByeByeBottomSheet.swift
 ├── Core/
 │   ├── Theme/{ByeByeTheme,AppTheme}.swift
 │   ├── Utilities/{ByeByeNavigation,ThroughputFormatter,Bundle+Version}.swift
-│   └── Services/{AppState,TunnelConstants,TunnelConfig,TunnelService,ThroughputStore}.swift
+│   ├── Legal/LegalDocuments.swift
+│   └── Services/{AppState,AppLanguage,TunnelConstants,TunnelConfig,TunnelService,ThroughputStore}.swift
 └── Features/
-    ├── Home/HomeView.swift
-    ├── Settings/{SettingsView,AppSettingsView}.swift
-    └── About/AboutView.swift
+    ├── Home/{HomeView,StrategyPickerSheet}.swift
+    ├── Settings/{SettingsView,AppSettingsView,LanguageMenuSheet}.swift
+    └── About/{AboutView,DocumentsMenuSheet,LegalDocumentView}.swift
 
 PacketTunnel/
 ├── PacketTunnelProvider.swift
@@ -29,5 +32,6 @@ PacketTunnel/
 
 Packages/ByeDPI/          # vendored byedpi + ByeDPIKit
 ByeByeDpi.xcodeproj/
+ByeByeDpiTests/           # iOS unit tests
 scripts/
 ```

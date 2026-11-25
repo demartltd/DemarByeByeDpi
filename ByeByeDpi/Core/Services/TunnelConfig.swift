@@ -5,15 +5,45 @@ enum StrategyPreset: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String {
+    var shortTitle: String {
         switch self {
-        case .rf1: String(localized: "RF-1 (disorder/split)")
-        case .rf2: String(localized: "RF-2 (oob/auto)")
+        case .rf1: "RU-1"
+        case .rf2: "RU-2"
+        case .custom: String(localized: "Custom")
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .rf1: "disorder/split"
+        case .rf2: "oob/auto"
         case .custom: String(localized: "Custom CLI")
         }
     }
 
-    /// Darwin-safe RF presets (no -S / -f / -Y).
+    var title: String {
+        switch self {
+        case .rf1: "RU-1 (disorder/split)"
+        case .rf2: "RU-2 (oob/auto)"
+        case .custom: String(localized: "Custom CLI")
+        }
+    }
+
+    var flagEmoji: String {
+        switch self {
+        case .rf1, .rf2: "🇷🇺"
+        case .custom: ""
+        }
+    }
+
+    var countryCode: String? {
+        switch self {
+        case .rf1, .rf2: "RU"
+        case .custom: nil
+        }
+    }
+
+    /// Darwin-safe RU presets (no -S / -f / -Y).
     var strategyCLI: String {
         switch self {
         case .rf1:
