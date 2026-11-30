@@ -1,0 +1,6 @@
+source: https://github.com/romanvht/ByeByeDPI
+path: app/src/main/assets/proxytest_*
+commit: ee87264e3bab779d3c23e41e11c45d5f8189faec
+date: 2026-11-19
+default_sites: all proxytest_*.sites
+sni: google.com

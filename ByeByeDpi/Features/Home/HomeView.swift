@@ -4,8 +4,11 @@ struct HomeView: View {
     @Bindable var appState: AppState
     let isActive: Bool
 
-    @State private var preset = TunnelConfig.preset
+    @State private var strategyId = TunnelConfig.strategyId
     @State private var showStrategyPicker = false
+    @State private var scores = StrategyScoreStore.load()
+    /// Freeze scores while the sheet is open so lab/home re-renders cannot rebuild sheet content.
+    @State private var pickerScores: StrategyScoreStore.Snapshot?
 
     var body: some View {
         Group {
@@ -18,12 +21,30 @@ struct HomeView: View {
         .background(Color.byeByeSurface.ignoresSafeArea())
         .task(id: isActive) {
             guard isActive else { return }
-            preset = TunnelConfig.preset
+            strategyId = TunnelConfig.strategyId
+            scores = StrategyScoreStore.load()
             await appState.runHomeThroughputSampling()
         }
-        .strategyPicker(isPresented: $showStrategyPicker, current: preset) { next in
-            TunnelConfig.preset = next
-            preset = next
+        .onChange(of: appState.lab.scoresEpoch) { _, _ in
+            scores = StrategyScoreStore.load()
+        }
+        .onChange(of: appState.lab.isRunning) { _, running in
+            if !running { scores = StrategyScoreStore.load() }
+        }
+        .onChange(of: showStrategyPicker) { _, open in
+            if open { pickerScores = scores }
+        }
+        .strategyPicker(
+            isPresented: $showStrategyPicker,
+            currentId: strategyId,
+            scores: pickerScores ?? scores
+        ) { id, cli in
+            if id == TunnelConfig.customId {
+                TunnelConfig.selectCustom()
+            } else if let cli {
+                TunnelConfig.selectStrategy(id: id, cli: cli)
+            }
+            strategyId = TunnelConfig.strategyId
         }
     }
 
@@ -47,7 +68,10 @@ struct HomeView: View {
                         }
                     )
                     Spacer().frame(height: 20)
-                    StrategyLabel(preset: preset) { showStrategyPicker = true }
+                    StrategyLabel(
+                        strategyId: strategyId,
+                        score: scores.flatMap { $0.incomplete ? nil : $0.scores[strategyId] }
+                    ) { showStrategyPicker = true }
                         .fixedSize()
                         .frame(maxWidth: .infinity)
                     Spacer().frame(height: 6)
@@ -72,24 +96,39 @@ struct HomeView: View {
 }
 
 private struct StrategyLabel: View {
-    let preset: StrategyPreset
+    let strategyId: String
+    let score: StrategyScoreStore.Score?
     let onTap: () -> Void
 
     var body: some View {
-        Button(action: onTap) {
+        let item = StrategyCatalog.item(id: strategyId)
+        let title = TunnelConfig.isCustom
+            ? String(localized: "Custom")
+            : (item?.shortTitle ?? "#\(String(strategyId.prefix(6)))")
+        let subtitle = TunnelConfig.isCustom
+            ? String(localized: "Custom CLI")
+            : clipped(item?.subtitle ?? "", limit: 22)
+
+        return Button(action: onTap) {
             HStack(spacing: 0) {
-                CountryFlagView(code: preset.countryCode, emoji: preset.flagEmoji)
+                CountryFlagView(code: item?.countryCode, emoji: item?.flagEmoji ?? "")
                 Spacer().frame(width: 10)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(preset.shortTitle)
+                    Text(title)
                         .font(.byeByeTitleMedium)
                         .fontWeight(.semibold)
                         .foregroundStyle(Color.byeByeOnSurface)
                         .lineLimit(1)
-                    Text(preset.subtitle)
+                    Text(subtitle)
                         .font(.byeByeBodySmall)
                         .foregroundStyle(Color.byeByeOnSurfaceVariant)
                         .lineLimit(1)
+                }
+                if let score {
+                    Spacer().frame(width: 10)
+                    Text(score.label)
+                        .font(.byeByeBodySmall.monospacedDigit())
+                        .foregroundStyle(Color.byeByeOnSurfaceVariant)
                 }
             }
             .padding(.horizontal, 12)
@@ -98,6 +137,11 @@ private struct StrategyLabel: View {
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+
+    private func clipped(_ text: String, limit: Int) -> String {
+        guard text.count > limit else { return text }
+        return String(text.prefix(limit - 1)) + "…"
     }
 }
 

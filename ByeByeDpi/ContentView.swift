@@ -42,7 +42,7 @@ struct ContentView: View {
         case .home:
             HomeView(appState: appState, isActive: active)
         case .settings:
-            SettingsView(isActive: active)
+            SettingsView(appState: appState, isActive: active)
         case .about:
             AboutView(isActive: active)
         }

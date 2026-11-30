@@ -1,76 +1,40 @@
 import Foundation
 
-enum StrategyPreset: String, CaseIterable, Identifiable {
-    case rf1, rf2, custom
-
-    var id: String { rawValue }
-
-    var shortTitle: String {
-        switch self {
-        case .rf1: "RU-1"
-        case .rf2: "RU-2"
-        case .custom: String(localized: "Custom")
-        }
-    }
-
-    var subtitle: String {
-        switch self {
-        case .rf1: "disorder/split"
-        case .rf2: "oob/auto"
-        case .custom: String(localized: "Custom CLI")
-        }
-    }
-
-    var title: String {
-        switch self {
-        case .rf1: "RU-1 (disorder/split)"
-        case .rf2: "RU-2 (oob/auto)"
-        case .custom: String(localized: "Custom CLI")
-        }
-    }
-
-    var flagEmoji: String {
-        switch self {
-        case .rf1, .rf2: "🇷🇺"
-        case .custom: ""
-        }
-    }
-
-    var countryCode: String? {
-        switch self {
-        case .rf1, .rf2: "RU"
-        case .custom: nil
-        }
-    }
+enum TunnelConfig {
+    static let customId = "custom"
 
     /// Darwin-safe RU presets (no -S / -f / -Y).
-    var strategyCLI: String {
-        switch self {
-        case .rf1:
-            "-d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -d25+s -s30+s -d35+s -r1+s -a1 -As -d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -d25+s -s30+s -d35+s -a1"
-        case .rf2:
-            "-o1 -d1 -a1 -At,r,s -s1 -d1 -s5+s -s10+s -s15+s -s20+s -r1+s -a1 -As -s1 -d1 -s5+s -s10+s -s15+s -s20+s -a1"
-        case .custom:
-            ""
-        }
-    }
-}
+    static let rf1CLI =
+        "-d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -d25+s -s30+s -d35+s -r1+s -a1 -As -d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -d25+s -s30+s -d35+s -a1"
+    static let rf2CLI =
+        "-o1 -d1 -a1 -At,r,s -s1 -d1 -s5+s -s10+s -s15+s -s20+s -r1+s -a1 -As -s1 -d1 -s5+s -s10+s -s15+s -s20+s -a1"
 
-enum TunnelConfig {
-    private static let presetKey = "strategyPreset"
+    private static let strategyIdKey = "strategyId"
+    private static let cachedCLIKey = "cachedStrategyCLI"
+    private static let legacyPresetKey = "strategyPreset"
     private static let customCLIKey = "customCLI"
     private static let dnsKey = "dnsServer"
 
     private static var defaults: UserDefaults { TunnelConstants.appGroupDefaults }
 
-    static var preset: StrategyPreset {
-        get { StrategyPreset(rawValue: defaults.string(forKey: presetKey) ?? "") ?? .rf1 }
-        set { defaults.set(newValue.rawValue, forKey: presetKey) }
+    static var strategyId: String {
+        get {
+            if let id = defaults.string(forKey: strategyIdKey), !id.isEmpty {
+                return id
+            }
+            return migrateLegacyPreset()
+        }
+        set { defaults.set(newValue, forKey: strategyIdKey) }
     }
+
+    static var isCustom: Bool { strategyId == customId }
 
     static var customCLI: String {
         get { defaults.string(forKey: customCLIKey) ?? "" }
-        set { defaults.set(newValue, forKey: customCLIKey) }
+        set {
+            defaults.set(newValue, forKey: customCLIKey)
+            if isCustom { defaults.set(newValue, forKey: cachedCLIKey) }
+        }
     }
 
     static var dnsServer: String {
@@ -81,20 +45,61 @@ enum TunnelConfig {
         set { defaults.set(newValue, forKey: dnsKey) }
     }
 
+    /// Resolved CLI for Packet Tunnel / lab. App Group cache keeps the extension catalog-free.
     static var activeStrategyCLI: String {
-        preset == .custom ? customCLI : preset.strategyCLI
+        if isCustom { return customCLI }
+        if let cli = defaults.string(forKey: cachedCLIKey), !cli.isEmpty { return cli }
+        return rf1CLI
     }
 
-    static func byeDPIArgs(listenIP: String = "127.0.0.1") -> [String] {
+    static func selectStrategy(id: String, cli: String) {
+        strategyId = id
+        defaults.set(cli, forKey: cachedCLIKey)
+    }
+
+    static func selectCustom() {
+        strategyId = customId
+        defaults.set(customCLI, forKey: cachedCLIKey)
+    }
+
+    static func byeDPIArgs(
+        strategyCLI: String? = nil,
+        listenIP: String = "127.0.0.1",
+        port: UInt16 = TunnelConstants.defaultPort,
+        forLab: Bool = false
+    ) -> [String] {
         var args = [
             "ciadpi",
             "-i", listenIP,
-            "-p", String(TunnelConstants.defaultPort),
+            "-p", String(port),
             "-b", String(TunnelConstants.bufSize),
             "-c", String(TunnelConstants.maxConn),
         ]
-        args.append(contentsOf: sanitize(shellSplit(activeStrategyCLI)))
+        if forLab {
+            // Lab is IPv4 SOCKS to 127.0.0.1; avoid dual-stack edge cases.
+            args.append("-X")
+        }
+        var strategy = sanitize(shellSplit(strategyCLI ?? activeStrategyCLI))
+        // Lab scores each CLI alone — auto group swap (-A) mutates global dp and can SIGSEGV.
+        if forLab { strategy = dropAuto(strategy) }
+        args.append(contentsOf: strategy)
         return args
+    }
+
+    /// Drop `-A` / `--auto` / `-L` (and attached args). Lab does not need runtime failover.
+    static func dropAuto(_ args: [String]) -> [String] {
+        var out: [String] = []
+        var skipNext = false
+        for arg in args {
+            if skipNext { skipNext = false; continue }
+            if arg == "-A" || arg == "--auto" || arg == "-L" || arg == "--auto-mode" {
+                skipNext = true
+                continue
+            }
+            if arg.hasPrefix("-A") || arg.hasPrefix("--auto") { continue }
+            out.append(arg)
+        }
+        return out
     }
 
     static func providerOptions() -> [String: NSObject] {
@@ -134,21 +139,43 @@ enum TunnelConfig {
         return tokens
     }
 
+    /// Drop Linux-only / Darwin-unsupported flags, including combined `-f*` forms.
     static func sanitize(_ args: [String]) -> [String] {
         let banned: Set<String> = [
-            "-f", "--fake", "-S", "--md5sig", "-Y", "--drop-sack",
+            "-S", "--md5sig", "-Y", "--drop-sack",
             "-F", "--tfo", "-E", "--transparent", "-D", "--daemon",
         ]
         var out: [String] = []
         var skipNext = false
         for arg in args {
             if skipNext { skipNext = false; continue }
-            if banned.contains(arg) {
-                if arg == "-f" || arg == "--fake" { skipNext = true }
+            if arg == "-f" || arg == "--fake" {
+                skipNext = true
                 continue
             }
+            if arg.hasPrefix("-f") || arg.hasPrefix("--fake") { continue }
+            if banned.contains(arg) { continue }
             out.append(arg)
         }
         return out
+    }
+
+    private static func migrateLegacyPreset() -> String {
+        let id: String
+        let cli: String
+        switch defaults.string(forKey: legacyPresetKey) {
+        case "custom":
+            id = customId
+            cli = defaults.string(forKey: customCLIKey) ?? ""
+        case "rf2":
+            id = "legacy-rf2"
+            cli = rf2CLI
+        default:
+            id = "legacy-rf1"
+            cli = rf1CLI
+        }
+        strategyId = id
+        defaults.set(cli, forKey: cachedCLIKey)
+        return id
     }
 }

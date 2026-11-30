@@ -79,6 +79,9 @@ static int eq_bitlen(const char *a, const char *b, int n)
 
 static struct elem_i *cache_get(const union sockaddr_u *dst)
 {
+    if (!params.mempool) {
+        return 0;
+    }
     struct cache_key key = { 0 };
     int len = serialize_addr(dst, &key);
     
@@ -101,6 +104,9 @@ static struct elem_i *cache_get(const union sockaddr_u *dst)
 static struct elem_i *cache_add(
         const union sockaddr_u *dst, char **host, int host_len)
 {
+    if (!params.mempool) {
+        return 0;
+    }
     struct cache_key key = { 0 };
     int bytes = serialize_addr(dst, &key);
     int cmp_len = bytes * 8;
@@ -565,6 +571,9 @@ static struct desync_params *find_dp(struct eval *client,
     
     for (; ; dp = dp->next) {
         if (!dp) dp = params.dp;
+        if (!dp) {
+            return 0;
+        }
         if (client->dp_mask == params.dp_full_mask) {
             break;
         }

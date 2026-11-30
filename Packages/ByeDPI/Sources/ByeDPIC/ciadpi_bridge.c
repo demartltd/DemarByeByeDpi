@@ -3,8 +3,10 @@
 #include <fcntl.h>
 #include <sys/socket.h>
 #include <sys/time.h>
+#include <unistd.h>
 
 #include "byedpi/error.h"
+#include "byedpi/params.h"
 #include "ciadpi_bridge.h"
 
 extern int server_fd;
@@ -26,8 +28,9 @@ struct params default_params = {
 };
 
 void reset_params(void) {
-    clear_params();
+    clear_params(NULL, NULL);
     params = default_params;
+    server_fd = -1;
 }
 
 int start_proxy(int argc, char **argv) {
@@ -36,7 +39,9 @@ int start_proxy(int argc, char **argv) {
         return -1;
     }
     LOG(LOG_S, "starting proxy with %d args", argc);
-    
+
+    // In-process restart: drop leftover dp/mempool counters from the previous run.
+    reset_params();
     optind = 1;
 
     int result = ciadpi_main(argc, argv);
@@ -81,29 +86,22 @@ int stop_proxy(void) {
     serv_addr.sin_port = htons(port);
     inet_pton(AF_INET, "127.0.0.1", &serv_addr.sin_addr);
     
-    // Connect to SOCKS server
-    // Sending the empty or random data makes no sense - accept() will drop it and continue wait
     if (connect(sock, (struct sockaddr *)&serv_addr, sizeof(serv_addr)) != 0) {
         LOG(LOG_S, "Unable to connect via socket");
         close(sock);
         return -1;
     }
     
-    // Poison for descriptor -> shutdown without close -> replace by /dev/null at server_fd
     shutdown(server_fd, SHUT_RDWR);
     int dummy = open("/dev/null", O_RDONLY);
     if (dummy >= 0) {
         dup2(dummy, server_fd);
         close(dummy);
     }
-    // Send invalid message for socket (poll event)
-    // The first byte shouldn't be 0x04 or 0x05 (SOCKS 4/5) -> leads to race condition (proxy.c -> on_request)
     unsigned char socks5_hello[] = {0xff, 0x0, 0x1};
     send(sock, socks5_hello, sizeof(socks5_hello), 0);
     close(sock);
-    // Wait for proxy core processing
     usleep(50000);
-    // Close server_fd (risky for EXC_BAD_ACCESS caused by closed fd)
     if (server_fd > 0) {
         close(server_fd);
         server_fd = -1;

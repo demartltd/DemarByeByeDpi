@@ -726,6 +726,8 @@ void clear_params(char *line, char **argv)
         free(t);
     }
     params.dp = 0;
+    params.dp_n = 0;
+    params.dp_full_mask = 0;
 }
 
 

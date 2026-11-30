@@ -46,6 +46,24 @@
 		B1000000000000000000001D /* LanguageMenuSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001D /* LanguageMenuSheet.swift */; };
 		B30000000000000000000001 /* LegalDocumentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000001 /* LegalDocumentsTests.swift */; };
 		B30000000000000000000002 /* StrategyPresetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000002 /* StrategyPresetTests.swift */; };
+		B30000000000000000000003 /* StrategyCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000003 /* StrategyCatalogTests.swift */; };
+		B30000000000000000000004 /* LabHelpersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000004 /* LabHelpersTests.swift */; };
+		B10000000000000000000025 /* StrategyLabAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000024 /* StrategyLabAttributes.swift */; };
+		B10000000000000000000026 /* LabLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000025 /* LabLiveActivity.swift */; };
+		B10000000000000000000027 /* LabBackgroundKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000026 /* LabBackgroundKeepAlive.swift */; };
+		B10000000000000000000028 /* silent.wav in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000027 /* silent.wav */; };
+		B10000000000000000000029 /* DismissibleCLIField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000028 /* DismissibleCLIField.swift */; };
+		B40000000000000000000001 /* ByeByeDpiWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000001 /* ByeByeDpiWidgetsBundle.swift */; };
+		B40000000000000000000002 /* StrategyLabLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000002 /* StrategyLabLiveActivityWidget.swift */; };
+		B40000000000000000000003 /* StrategyLabAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000024 /* StrategyLabAttributes.swift */; };
+		B40000000000000000000004 /* ByeByeDpiWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = P40000000000000000000001 /* ByeByeDpiWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B1000000000000000000001E /* StrategyCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001E /* StrategyCatalog.swift */; };
+		B1000000000000000000001F /* StrategyScoreStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001F /* StrategyScoreStore.swift */; };
+		B10000000000000000000020 /* SocksSiteCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* SocksSiteCheck.swift */; };
+		B10000000000000000000021 /* StrategyLabRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000021 /* StrategyLabRunner.swift */; };
+		B10000000000000000000022 /* StrategyLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000022 /* StrategyLabView.swift */; };
+		B10000000000000000000023 /* ProxyTest in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000023 /* ProxyTest */; };
+		B10000000000000000000024 /* ByeDPIKit in Frameworks */ = {isa = PBXBuildFile; productRef = PKGPROD0000000000000003 /* ByeDPIKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -64,6 +82,13 @@
 			remoteGlobalIDString = T10000000000000000000001;
 			remoteInfo = ByeByeDpi;
 		};
+		PX4000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PR1000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T40000000000000000000001;
+			remoteInfo = ByeByeDpiWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -74,6 +99,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				B10000000000000000000012 /* PacketTunnel.appex in Embed Foundation Extensions */,
+				B40000000000000000000004 /* ByeByeDpiWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -121,6 +147,23 @@
 		F1000000000000000000001D /* LanguageMenuSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageMenuSheet.swift; sourceTree = "<group>"; };
 		F30000000000000000000001 /* LegalDocumentsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalDocumentsTests.swift; sourceTree = "<group>"; };
 		F30000000000000000000002 /* StrategyPresetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyPresetTests.swift; sourceTree = "<group>"; };
+		F30000000000000000000003 /* StrategyCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyCatalogTests.swift; sourceTree = "<group>"; };
+		F30000000000000000000004 /* LabHelpersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabHelpersTests.swift; sourceTree = "<group>"; };
+		F1000000000000000000001E /* StrategyCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyCatalog.swift; sourceTree = "<group>"; };
+		F1000000000000000000001F /* StrategyScoreStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyScoreStore.swift; sourceTree = "<group>"; };
+		F10000000000000000000020 /* SocksSiteCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocksSiteCheck.swift; sourceTree = "<group>"; };
+		F10000000000000000000021 /* StrategyLabRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyLabRunner.swift; sourceTree = "<group>"; };
+		F10000000000000000000022 /* StrategyLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyLabView.swift; sourceTree = "<group>"; };
+		F10000000000000000000023 /* ProxyTest */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ProxyTest; sourceTree = "<group>"; };
+		F10000000000000000000024 /* StrategyLabAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyLabAttributes.swift; sourceTree = "<group>"; };
+		F10000000000000000000025 /* LabLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabLiveActivity.swift; sourceTree = "<group>"; };
+		F10000000000000000000026 /* LabBackgroundKeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabBackgroundKeepAlive.swift; sourceTree = "<group>"; };
+		F10000000000000000000027 /* silent.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = silent.wav; sourceTree = "<group>"; };
+		F10000000000000000000028 /* DismissibleCLIField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DismissibleCLIField.swift; sourceTree = "<group>"; };
+		F40000000000000000000001 /* ByeByeDpiWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByeByeDpiWidgetsBundle.swift; sourceTree = "<group>"; };
+		F40000000000000000000002 /* StrategyLabLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyLabLiveActivityWidget.swift; sourceTree = "<group>"; };
+		F40000000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		P40000000000000000000001 /* ByeByeDpiWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ByeByeDpiWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		P30000000000000000000001 /* ByeByeDpiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ByeByeDpiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -129,6 +172,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B10000000000000000000024 /* ByeDPIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,6 +193,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		PH4000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -158,6 +209,7 @@
 				G10000000000000000000002 /* ByeByeDpi */,
 				G20000000000000000000001 /* PacketTunnel */,
 				G30000000000000000000001 /* ByeByeDpiTests */,
+				G40000000000000000000001 /* ByeByeDpiWidgets */,
 				G10000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -184,6 +236,7 @@
 				P10000000000000000000001 /* ByeByeDpi.app */,
 				P10000000000000000000002 /* PacketTunnel.appex */,
 				P30000000000000000000001 /* ByeByeDpiTests.xctest */,
+				P40000000000000000000001 /* ByeByeDpiWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -192,6 +245,8 @@
 			isa = PBXGroup;
 			children = (
 				F100000000000000000000L1 /* Localizable.strings */,
+				F10000000000000000000023 /* ProxyTest */,
+				F10000000000000000000027 /* silent.wav */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -245,6 +300,13 @@
 				F10000000000000000000010 /* TunnelConfig.swift */,
 				F10000000000000000000011 /* TunnelService.swift */,
 				F10000000000000000000013 /* ThroughputStore.swift */,
+				F1000000000000000000001E /* StrategyCatalog.swift */,
+				F1000000000000000000001F /* StrategyScoreStore.swift */,
+				F10000000000000000000020 /* SocksSiteCheck.swift */,
+				F10000000000000000000021 /* StrategyLabRunner.swift */,
+				F10000000000000000000024 /* StrategyLabAttributes.swift */,
+				F10000000000000000000025 /* LabLiveActivity.swift */,
+				F10000000000000000000026 /* LabBackgroundKeepAlive.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -263,6 +325,7 @@
 			children = (
 				F10000000000000000000008 /* SettingsView.swift */,
 				F10000000000000000000012 /* AppSettingsView.swift */,
+				F10000000000000000000022 /* StrategyLabView.swift */,
 				F1000000000000000000001D /* LanguageMenuSheet.swift */,
 			);
 			path = Settings;
@@ -275,6 +338,7 @@
 				F1000000000000000000000D /* MainToggleButton.swift */,
 				F10000000000000000000016 /* CountryFlagView.swift */,
 				F10000000000000000000017 /* ByeByeBottomSheet.swift */,
+				F10000000000000000000028 /* DismissibleCLIField.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -313,8 +377,20 @@
 			children = (
 				F30000000000000000000001 /* LegalDocumentsTests.swift */,
 				F30000000000000000000002 /* StrategyPresetTests.swift */,
+				F30000000000000000000003 /* StrategyCatalogTests.swift */,
+				F30000000000000000000004 /* LabHelpersTests.swift */,
 			);
 			path = ByeByeDpiTests;
+			sourceTree = "<group>";
+		};
+		G40000000000000000000001 /* ByeByeDpiWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				F40000000000000000000001 /* ByeByeDpiWidgetsBundle.swift */,
+				F40000000000000000000002 /* StrategyLabLiveActivityWidget.swift */,
+				F40000000000000000000003 /* Info.plist */,
+			);
+			path = ByeByeDpiWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -333,9 +409,11 @@
 			);
 			dependencies = (
 				TD1000000000000000000001 /* PBXTargetDependency */,
+				TD4000000000000000000001 /* PBXTargetDependency */,
 			);
 			name = ByeByeDpi;
 			packageProductDependencies = (
+				PKGPROD0000000000000003 /* ByeDPIKit */,
 			);
 			productName = ByeByeDpi;
 			productReference = P10000000000000000000001 /* ByeByeDpi.app */;
@@ -380,6 +458,23 @@
 			productReference = P30000000000000000000001 /* ByeByeDpiTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		T40000000000000000000001 /* ByeByeDpiWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C40000000000000000000001 /* Build configuration list for PBXNativeTarget "ByeByeDpiWidgets" */;
+			buildPhases = (
+				PH4000000000000000000002 /* Sources */,
+				PH4000000000000000000001 /* Frameworks */,
+				PH4000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ByeByeDpiWidgets;
+			productName = ByeByeDpiWidgets;
+			productReference = P40000000000000000000001 /* ByeByeDpiWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -423,6 +518,7 @@
 				T10000000000000000000001 /* ByeByeDpi */,
 				T20000000000000000000001 /* PacketTunnel */,
 				T30000000000000000000001 /* ByeByeDpiTests */,
+				T40000000000000000000001 /* ByeByeDpiWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -434,10 +530,19 @@
 			files = (
 				B10000000000000000000009 /* Assets.xcassets in Resources */,
 				B1000000000000000000000A /* Localizable.strings in Resources */,
+				B10000000000000000000023 /* ProxyTest in Resources */,
+				B10000000000000000000028 /* silent.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		PH2000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PH4000000000000000000003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -477,6 +582,15 @@
 				B1000000000000000000001B /* DocumentsMenuSheet.swift in Sources */,
 				B1000000000000000000001C /* LegalDocumentView.swift in Sources */,
 				B1000000000000000000001D /* LanguageMenuSheet.swift in Sources */,
+				B1000000000000000000001E /* StrategyCatalog.swift in Sources */,
+				B1000000000000000000001F /* StrategyScoreStore.swift in Sources */,
+				B10000000000000000000020 /* SocksSiteCheck.swift in Sources */,
+				B10000000000000000000021 /* StrategyLabRunner.swift in Sources */,
+				B10000000000000000000022 /* StrategyLabView.swift in Sources */,
+				B10000000000000000000025 /* StrategyLabAttributes.swift in Sources */,
+				B10000000000000000000026 /* LabLiveActivity.swift in Sources */,
+				B10000000000000000000027 /* LabBackgroundKeepAlive.swift in Sources */,
+				B10000000000000000000029 /* DismissibleCLIField.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -498,6 +612,18 @@
 			files = (
 				B30000000000000000000001 /* LegalDocumentsTests.swift in Sources */,
 				B30000000000000000000002 /* StrategyPresetTests.swift in Sources */,
+				B30000000000000000000003 /* StrategyCatalogTests.swift in Sources */,
+				B30000000000000000000004 /* LabHelpersTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PH4000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B40000000000000000000001 /* ByeByeDpiWidgetsBundle.swift in Sources */,
+				B40000000000000000000002 /* StrategyLabLiveActivityWidget.swift in Sources */,
+				B40000000000000000000003 /* StrategyLabAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -513,6 +639,11 @@
 			isa = PBXTargetDependency;
 			target = T10000000000000000000001 /* ByeByeDpi */;
 			targetProxy = PX3000000000000000000001 /* PBXContainerItemProxy */;
+		};
+		TD4000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T40000000000000000000001 /* ByeByeDpiWidgets */;
+			targetProxy = PX4000000000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -720,6 +851,61 @@
 			};
 			name = Release;
 		};
+
+		BC4000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3268G7233C;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ByeByeDpiWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demar.byebyedpi.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC4000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3268G7233C;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ByeByeDpiWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demar.byebyedpi.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -759,6 +945,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		C40000000000000000000001 /* Build configuration list for PBXNativeTarget "ByeByeDpiWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC4000000000000000000001 /* Debug */,
+				BC4000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -789,6 +984,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = PKGREF00000000000000002 /* XCRemoteSwiftPackageReference "Tun2SocksKit" */;
 			productName = Tun2SocksKit;
+		};
+		PKGPROD0000000000000003 /* ByeDPIKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKGREF00000000000000001 /* XCLocalSwiftPackageReference "Packages/ByeDPI" */;
+			productName = ByeDPIKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

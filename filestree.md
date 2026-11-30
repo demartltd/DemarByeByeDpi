@@ -8,7 +8,9 @@ ByeByeDpi/
 ├── Info.plist
 ├── ByeByeDpi.entitlements
 ├── Assets.xcassets/
-├── Resources/{en,ru}.lproj/Localizable.strings
+├── Resources/
+│   ├── {en,ru}.lproj/Localizable.strings
+│   └── ProxyTest/                 # vendored Android proxytest_* (see UPSTREAM.txt)
 ├── Components/
 │   ├── MainToggleButton.swift
 │   ├── SettingsActionButton.swift
@@ -18,10 +20,18 @@ ByeByeDpi/
 │   ├── Theme/{ByeByeTheme,AppTheme}.swift
 │   ├── Utilities/{ByeByeNavigation,ThroughputFormatter,Bundle+Version}.swift
 │   ├── Legal/LegalDocuments.swift
-│   └── Services/{AppState,AppLanguage,TunnelConstants,TunnelConfig,TunnelService,ThroughputStore}.swift
+│   └── Services/
+│       ├── {AppState,AppLanguage,TunnelConstants,TunnelConfig,TunnelService,ThroughputStore}.swift
+│       ├── StrategyCatalog.swift      # parse / sanitize / dedupe / sort
+│       ├── StrategyScoreStore.swift   # App Group X/N scores
+│       ├── SocksSiteCheck.swift       # HTTPS via SOCKS5
+│       ├── StrategyLabRunner.swift    # ephemeral ByeDPI lab (app process)
+│       ├── StrategyLabAttributes.swift
+│       ├── LabLiveActivity.swift      # Dynamic Island progress
+│       └── LabBackgroundKeepAlive.swift
 └── Features/
     ├── Home/{HomeView,StrategyPickerSheet}.swift
-    ├── Settings/{SettingsView,AppSettingsView,LanguageMenuSheet}.swift
+    ├── Settings/{SettingsView,AppSettingsView,StrategyLabView,LanguageMenuSheet}.swift
     └── About/{AboutView,DocumentsMenuSheet,LegalDocumentView}.swift
 
 PacketTunnel/
@@ -30,6 +40,7 @@ PacketTunnel/
 ├── Info.plist
 └── PacketTunnel.entitlements
 
+ByeByeDpiWidgets/         # Live Activity (Dynamic Island)
 Packages/ByeDPI/          # vendored byedpi + ByeDPIKit
 ByeByeDpi.xcodeproj/
 ByeByeDpiTests/           # iOS unit tests

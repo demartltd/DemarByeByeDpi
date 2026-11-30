@@ -38,6 +38,12 @@
 	</dict>
 	<key>UILaunchScreen</key>
 	<dict/>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>ByeByeDpi uses the local network to bind a SOCKS proxy for DPI bypass.</string>
 	<key>NSAppTransportSecurity</key>
