@@ -15,15 +15,13 @@ $ErrorActionPreference = "Stop"
 
 $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $script:PbxprojPath = Join-Path $script:RepoRoot "ByeByeDpi.xcodeproj/project.pbxproj"
-$script:InfoPlistPath = Join-Path $script:RepoRoot "ByeByeDpi/Info.plist"
+# Info.plist CFBundle* use $(MARKETING_VERSION) / $(CURRENT_PROJECT_VERSION) from pbxproj.
 $script:Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 
 function Assert-RepoPaths {
-    foreach ($path in @($script:PbxprojPath, $script:InfoPlistPath)) {
-        if (!(Test-Path $path)) {
-            Write-Host "File not found: $path" -ForegroundColor Red
-            exit 1
-        }
+    if (!(Test-Path $script:PbxprojPath)) {
+        Write-Host "File not found: $script:PbxprojPath" -ForegroundColor Red
+        exit 1
     }
 }
 
@@ -68,19 +66,6 @@ function Get-ProjectVersion {
     }
 }
 
-function Set-PlistVersion {
-    param(
-        [Parameter(Mandatory = $true)][string]$Path,
-        [Parameter(Mandatory = $true)][string]$Marketing,
-        [Parameter(Mandatory = $true)][int]$Build
-    )
-
-    $content = Read-TextFile $Path
-    $content = $content -replace '(<key>CFBundleShortVersionString</key>\s*<string>)[^<]+(</string>)', "`${1}$Marketing`${2}"
-    $content = $content -replace '(<key>CFBundleVersion</key>\s*<string>)[^<]+(</string>)', "`${1}$Build`${2}"
-    Write-TextFile $Path $content
-}
-
 function Set-ProjectVersion {
     param(
         [Parameter(Mandatory = $true)][string]$Marketing,
@@ -94,10 +79,8 @@ function Set-ProjectVersion {
     $pbx = $pbx -replace 'CURRENT_PROJECT_VERSION = \d+;', "CURRENT_PROJECT_VERSION = $Build;"
     Write-TextFile $script:PbxprojPath $pbx
 
-    Set-PlistVersion -Path $script:InfoPlistPath -Marketing $Marketing -Build $Build
-
     Write-Host "  ByeByeDpi.xcodeproj/project.pbxproj  MARKETING_VERSION=$Marketing, CURRENT_PROJECT_VERSION=$Build" -ForegroundColor Green
-    Write-Host "  ByeByeDpi/Info.plist" -ForegroundColor Green
+    Write-Host "  Info.plist versions come from MARKETING_VERSION / CURRENT_PROJECT_VERSION (app + extensions)." -ForegroundColor Green
 }
 
 function Format-VersionLabel {
