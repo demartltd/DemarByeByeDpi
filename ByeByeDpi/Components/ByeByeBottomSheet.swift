@@ -4,13 +4,21 @@ extension View {
     /// iOS: system sheet. macOS: bottom overlay (tap outside / Esc dismisses).
     func byeByeBottomSheet<Content: View>(
         isPresented: Binding<Bool>,
+        expandsToLarge: Bool = false,
         onDismiss: (() -> Void)? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) -> some View {
         #if os(iOS)
         sheet(isPresented: isPresented, onDismiss: { onDismiss?() }, content: content)
         #else
-        modifier(ByeByeBottomSheetMacOverlay(isPresented: isPresented, onDismiss: onDismiss, sheet: content))
+        modifier(
+            ByeByeBottomSheetMacOverlay(
+                isPresented: isPresented,
+                expandsToLarge: expandsToLarge,
+                onDismiss: onDismiss,
+                sheet: content
+            )
+        )
         #endif
     }
 
@@ -92,6 +100,7 @@ private struct ByeByeSheetChromeModifier: ViewModifier {
 #if os(macOS)
 private struct ByeByeBottomSheetMacOverlay<Sheet: View>: ViewModifier {
     @Binding var isPresented: Bool
+    var expandsToLarge: Bool
     var onDismiss: (() -> Void)?
     @ViewBuilder var sheet: () -> Sheet
     @FocusState private var overlayFocused: Bool
@@ -99,16 +108,23 @@ private struct ByeByeBottomSheetMacOverlay<Sheet: View>: ViewModifier {
     func body(content: Content) -> some View {
         content.overlay {
             if isPresented {
-                ZStack(alignment: .bottom) {
-                    Color.black.opacity(0.55)
-                        .ignoresSafeArea()
-                        .contentShape(Rectangle())
-                        .onTapGesture { isPresented = false }
-                    sheet()
-                        .fixedSize(horizontal: false, vertical: true)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .shadow(color: .black.opacity(0.18), radius: 16, y: 4)
-                        .padding(16)
+                GeometryReader { geo in
+                    ZStack(alignment: .bottom) {
+                        Color.black.opacity(0.55)
+                            .ignoresSafeArea()
+                            .contentShape(Rectangle())
+                            .onTapGesture { isPresented = false }
+                        sheet()
+                            .frame(
+                                maxWidth: .infinity,
+                                maxHeight: expandsToLarge ? geo.size.height * 0.92 : nil,
+                                alignment: .top
+                            )
+                            .fixedSize(horizontal: false, vertical: !expandsToLarge)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .shadow(color: .black.opacity(0.18), radius: 16, y: 4)
+                            .padding(16)
+                    }
                 }
                 .focusable()
                 .focusEffectDisabled()

@@ -3,6 +3,8 @@ import SwiftUI
 struct AboutView: View {
     let isActive: Bool
 
+    @State private var showHowItWorks = false
+    @State private var showCredits = false
     @State private var showDocumentsMenu = false
     @State private var documentRoute: LegalDocument?
 
@@ -11,6 +13,12 @@ struct AboutView: View {
             if isActive { activeContent } else { Color.clear }
         }
         .background(Color.byeByeSurface.ignoresSafeArea())
+        .byeByeBottomSheet(isPresented: $showHowItWorks, expandsToLarge: true) {
+            HowItWorksSheet(onClose: { showHowItWorks = false })
+        }
+        .byeByeBottomSheet(isPresented: $showCredits) {
+            CreditsSheet()
+        }
         .documentsMenu(isPresented: $showDocumentsMenu) { documentRoute = $0 }
         .navigationDestination(item: $documentRoute) { doc in
             LegalDocumentView(document: doc)
@@ -35,13 +43,31 @@ struct AboutView: View {
                 .frame(maxWidth: .infinity)
 
                 Spacer().frame(height: 32)
+                SettingsLinksStrip()
+                Spacer().frame(height: 32)
 
-                SettingsActionButton(
-                    systemImage: "doc.on.doc",
-                    title: String(localized: "Documents"),
-                    subtitle: String(localized: "Terms of use and privacy"),
-                    action: { showDocumentsMenu = true }
-                )
+                VStack(spacing: 12) {
+                    SettingsActionButton(
+                        systemImage: "questionmark.circle",
+                        title: String(localized: "How does it work?"),
+                        subtitle: String(localized: "DPI bypass in plain words"),
+                        action: { showHowItWorks = true }
+                    )
+                    SettingsActionButton(
+                        systemImage: "doc.on.doc",
+                        title: String(localized: "Documents"),
+                        subtitle: String(localized: "Terms of use and privacy"),
+                        action: { showDocumentsMenu = true }
+                    )
+                    SettingsActionButton(
+                        systemImage: "heart.fill",
+                        title: String(localized: "Credits"),
+                        subtitle: String(localized: "Upstream projects"),
+                        iconColor: Color(red: 1, green: 0.35, blue: 0.45),
+                        iconMulticolor: true,
+                        action: { showCredits = true }
+                    )
+                }
 
                 Spacer().frame(height: 36)
 

@@ -5,6 +5,8 @@ struct SettingsActionButton: View {
     let title: String
     let subtitle: String
     var showsChevron: Bool = false
+    var iconColor: Color = .byeByePrimary
+    var iconMulticolor: Bool = false
     var action: (() -> Void)? = nil
 
     var body: some View {
@@ -27,12 +29,13 @@ struct SettingsActionButton: View {
         HStack(spacing: 16) {
             Image(systemName: systemImage)
                 .font(.system(size: 24))
-                .foregroundStyle(Color.byeByePrimary)
+                .symbolRenderingMode(iconMulticolor ? .multicolor : .monochrome)
+                .foregroundStyle(iconColor)
                 .frame(width: 24, height: 24)
                 .padding(8)
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(Color.byeByePrimary.opacity(0.10))
+                        .fill(iconColor.opacity(0.10))
                 )
 
             VStack(alignment: .leading, spacing: 4) {

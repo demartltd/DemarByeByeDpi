@@ -60,8 +60,8 @@ final class StrategyLabRunner {
             let cancelled = stopping || Task.isCancelled || !completedAll
             persistScores(scores, cancelled: cancelled)
             statusLine = cancelled
-                ? String(localized: "Lab cancelled")
-                : (statusLine.isEmpty ? String(localized: "Lab finished") : statusLine)
+                ? String(localized: "Check cancelled")
+                : (statusLine.isEmpty ? String(localized: "Check finished") : statusLine)
             SocksSiteCheck.invalidateSharedSession()
             ByeDPI.forceStop()
             LabBackgroundKeepAlive.end()
@@ -186,7 +186,7 @@ final class StrategyLabRunner {
 
         if Task.isCancelled || stopping { completedAll = false }
         if completedAll {
-            statusLine = String(localized: "Lab finished")
+            statusLine = String(localized: "Check finished")
         }
     }
 
@@ -236,7 +236,7 @@ final class StrategyLabRunner {
 
     private func refreshStatus() {
         statusLine = String(
-            format: String(localized: "Lab %d/%d · success %d"),
+            format: String(localized: "Check %d/%d · success %d"),
             currentIndex,
             totalStrategies,
             checksPassed

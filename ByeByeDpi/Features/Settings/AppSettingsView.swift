@@ -27,7 +27,7 @@ struct AppSettingsView: View {
                     SettingsActionButton(
                         systemImage: "checklist",
                         title: String(localized: "Strategy check"),
-                        subtitle: String(localized: "Lab test strategies"),
+                        subtitle: String(localized: "Benchmark strategies"),
                         showsChevron: true
                     )
                 }

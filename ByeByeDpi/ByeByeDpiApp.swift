@@ -6,6 +6,9 @@ struct ByeByeDpiApp: App {
 
     init() {
         AppTheme.configureAppearance()
+        FontAwesomeBrands.register()
+        // Before any view reads TunnelConfig.strategyId.
+        FirstRun.applyIfNeeded()
     }
 
     var body: some Scene {

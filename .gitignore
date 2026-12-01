@@ -3,11 +3,12 @@
 .vscode/
 .idea/
 
-# Release secrets
+# Release secrets (copy from VPN scripts/ locally — never commit)
 scripts/.env
 scripts/AuthKey_*.p8
+scripts/*.p12
 
-# Xcode / build
+# Xcode / build / App Store packages
 build/
 DerivedData/
 *.xcuserstate
@@ -16,6 +17,7 @@ xcuserdata/
 *.moved-aside
 *.hmap
 *.ipa
+*.pkg
 *.dSYM.zip
 *.dSYM
 timeline.xctimeline

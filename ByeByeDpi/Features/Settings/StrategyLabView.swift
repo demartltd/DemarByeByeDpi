@@ -9,13 +9,6 @@ struct StrategyLabView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                Text(String(localized: "Lab checks sites through a temporary local SOCKS while VPN is off. Scores rank strategies."))
-                    .font(.byeByeBodySmall)
-                    .foregroundStyle(Color.byeByeOnSurfaceVariant)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(16)
-                    .background(cardBackground)
-
                 StrategyLabControls(
                     lab: appState.lab,
                     onStart: { appState.lab.start(tunnel: appState.tunnel) }
@@ -136,6 +129,7 @@ struct StrategyLabView: View {
 private struct StrategyLabControls: View {
     @Bindable var lab: StrategyLabRunner
     let onStart: () -> Void
+    @State private var showVpnWarning = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -149,7 +143,7 @@ private struct StrategyLabControls: View {
                 Button {
                     lab.cancel()
                 } label: {
-                    Text(String(localized: "Stop lab"))
+                    Text(String(localized: "Stop check"))
                         .font(.byeByeTitleMedium)
                         .fontWeight(.bold)
                         .foregroundStyle(Color.white)
@@ -159,7 +153,8 @@ private struct StrategyLabControls: View {
                 }
                 .buttonStyle(.plain)
 
-                if !lab.statusLine.isEmpty {
+                // Prep only — progress counters below already show success / done / total.
+                if lab.checksTotal == 0, !lab.statusLine.isEmpty {
                     Text(lab.statusLine)
                         .font(.byeByeBodySmall)
                         .foregroundStyle(Color.byeByeOnSurfaceVariant)
@@ -172,16 +167,16 @@ private struct StrategyLabControls: View {
                 .tint(Color.byeByePrimary)
 
                 HStack {
-                    Text(String(localized: "passed/done/total"))
+                    Text(String(localized: "successful / completed / total"))
                         .font(.byeByeBodySmall)
                         .foregroundStyle(Color.byeByeOnSurfaceVariant)
                     Spacer()
-                    Text("\(lab.checksPassed)/\(lab.checksDone)/\(lab.checksTotal)")
+                    Text(Self.countTriplet(lab.checksPassed, lab.checksDone, lab.checksTotal))
                         .font(.byeByeBodySmall.monospacedDigit())
                         .foregroundStyle(Color.byeByeOnSurface)
                 }
             } else {
-                Button(action: onStart) {
+                Button { showVpnWarning = true } label: {
                     Text(String(localized: "Run strategy check"))
                         .font(.byeByeTitleMedium)
                         .fontWeight(.bold)
@@ -208,5 +203,32 @@ private struct StrategyLabControls: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .strokeBorder(Color.byeByeOutline.opacity(0.20), lineWidth: 1)
         )
+        .alert(
+            String(localized: "Before you start"),
+            isPresented: $showVpnWarning
+        ) {
+            Button(String(localized: "OK")) { onStart() }
+            Button(String(localized: "Cancel"), role: .cancel) {}
+        } message: {
+            Text(String(localized: "For correct results, disable all third-party VPNs, proxies, and similar tools."))
+        }
     }
+
+    /// `1,234 / 5,678 / 9,012` — comma grouping, spaces around `/`.
+    private static func countTriplet(_ a: Int, _ b: Int, _ c: Int) -> String {
+        "\(formatCount(a)) / \(formatCount(b)) / \(formatCount(c))"
+    }
+
+    private static func formatCount(_ n: Int) -> String {
+        countFormatter.string(from: NSNumber(value: n)) ?? "\(n)"
+    }
+
+    private static let countFormatter: NumberFormatter = {
+        let f = NumberFormatter()
+        f.numberStyle = .decimal
+        f.groupingSeparator = ","
+        f.usesGroupingSeparator = true
+        f.maximumFractionDigits = 0
+        return f
+    }()
 }

@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @Bindable var appState: AppState
     @State private var section: ByeByeSection? = .home
+    @State private var showHowItWorks = false
 
     var body: some View {
         TabView(selection: $section) {
@@ -18,7 +19,15 @@ struct ContentView: View {
             }
         }
         .tint(Color.byeByePrimary)
-        .task { await appState.bootstrap() }
+        .byeByeBottomSheet(isPresented: $showHowItWorks, expandsToLarge: true) {
+            HowItWorksSheet(onClose: { showHowItWorks = false })
+        }
+        .task {
+            await appState.bootstrap()
+            if FirstRun.consumePendingHowItWorksSheet() {
+                showHowItWorks = true
+            }
+        }
     }
 
     private var aboutTabRole: TabRole {

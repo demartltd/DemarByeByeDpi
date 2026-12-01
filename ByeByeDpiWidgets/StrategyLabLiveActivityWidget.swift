@@ -11,7 +11,7 @@ struct StrategyLabLiveActivityWidget: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Text("Lab")
+                    Text("Check")
                         .font(.headline)
                 }
                 DynamicIslandExpandedRegion(.trailing) {

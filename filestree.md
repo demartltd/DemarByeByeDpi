@@ -10,18 +10,21 @@ ByeByeDpi/
 ├── Assets.xcassets/
 ├── Resources/
 │   ├── {en,ru}.lproj/Localizable.strings
+│   ├── Fonts/fa-brands-400.ttf
 │   └── ProxyTest/                 # vendored Android proxytest_* (see UPSTREAM.txt)
 ├── Components/
 │   ├── MainToggleButton.swift
 │   ├── SettingsActionButton.swift
+│   ├── SettingsLinksStrip.swift
 │   ├── CountryFlagView.swift
 │   └── ByeByeBottomSheet.swift
 ├── Core/
 │   ├── Theme/{ByeByeTheme,AppTheme}.swift
+│   ├── Icons/FontAwesomeBrands.swift
 │   ├── Utilities/{ByeByeNavigation,ThroughputFormatter,Bundle+Version}.swift
 │   ├── Legal/LegalDocuments.swift
 │   └── Services/
-│       ├── {AppState,AppLanguage,TunnelConstants,TunnelConfig,TunnelService,ThroughputStore}.swift
+│       ├── {AppState,FirstRun,AppLanguage,TunnelConstants,TunnelConfig,TunnelService,ThroughputStore}.swift
 │       ├── StrategyCatalog.swift      # parse / sanitize / dedupe / sort
 │       ├── StrategyScoreStore.swift   # App Group X/N scores
 │       ├── SocksSiteCheck.swift       # HTTPS via SOCKS5
@@ -32,7 +35,7 @@ ByeByeDpi/
 └── Features/
     ├── Home/{HomeView,StrategyPickerSheet}.swift
     ├── Settings/{SettingsView,AppSettingsView,StrategyLabView,LanguageMenuSheet}.swift
-    └── About/{AboutView,DocumentsMenuSheet,LegalDocumentView}.swift
+    └── About/{AboutView,AboutInfoSheets,DocumentsMenuSheet,LegalDocumentView}.swift
 
 PacketTunnel/
 ├── PacketTunnelProvider.swift

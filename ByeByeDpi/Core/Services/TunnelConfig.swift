@@ -62,6 +62,12 @@ enum TunnelConfig {
         defaults.set(customCLI, forKey: cachedCLIKey)
     }
 
+    /// Raw presence of a stored strategy (does not migrate legacy).
+    static var hasStoredStrategy: Bool {
+        defaults.object(forKey: strategyIdKey) != nil
+            || defaults.object(forKey: legacyPresetKey) != nil
+    }
+
     static func byeDPIArgs(
         strategyCLI: String? = nil,
         listenIP: String = "127.0.0.1",

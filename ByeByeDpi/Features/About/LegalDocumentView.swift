@@ -1,3 +1,4 @@
+import MarkdownUI
 import SwiftUI
 
 struct LegalDocumentView: View {
@@ -11,7 +12,8 @@ struct LegalDocumentView: View {
         Group {
             if let markdown {
                 ScrollView {
-                    Text(markdownText(markdown))
+                    Markdown(markdown)
+                        .markdownTheme(.byeBye)
                         .textSelection(.enabled)
                         .padding(16)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -28,16 +30,11 @@ struct LegalDocumentView: View {
             }
         }
         .navigationTitle(document.title)
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #endif
         .background(Color.byeByeSurface)
         .task(id: loadToken) { await load() }
-    }
-
-    private func markdownText(_ source: String) -> AttributedString {
-        (try? AttributedString(
-            markdown: source,
-            options: AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        )) ?? AttributedString(source)
     }
 
     private func load() async {
@@ -51,4 +48,57 @@ struct LegalDocumentView: View {
             failed = true
         }
     }
+}
+
+private extension Theme {
+    static let byeBye = Theme()
+        .text {
+            ForegroundColor(.byeByeOnSurface)
+            FontSize(15)
+        }
+        .code {
+            FontFamilyVariant(.monospaced)
+            FontSize(.em(0.85))
+            ForegroundColor(.byeByeOnSurface)
+            BackgroundColor(.byeByeSurfaceContainerHighest)
+        }
+        .link {
+            ForegroundColor(.byeByePrimary)
+        }
+        .heading1 { configuration in
+            configuration.label
+                .markdownMargin(top: 16, bottom: 10)
+                .markdownTextStyle {
+                    FontWeight(.bold)
+                    FontSize(.em(1.6))
+                    ForegroundColor(.byeByeOnSurface)
+                }
+        }
+        .heading2 { configuration in
+            configuration.label
+                .markdownMargin(top: 14, bottom: 8)
+                .markdownTextStyle {
+                    FontWeight(.semibold)
+                    FontSize(.em(1.3))
+                    ForegroundColor(.byeByeOnSurface)
+                }
+        }
+        .paragraph { configuration in
+            configuration.label
+                .relativeLineSpacing(.em(0.2))
+                .markdownMargin(top: 0, bottom: 12)
+        }
+        .codeBlock { configuration in
+            configuration.label
+                .padding(12)
+                .background(Color.byeByeSurfaceContainerHighest)
+                .markdownMargin(top: 0, bottom: 12)
+        }
+        .table { configuration in
+            configuration.label
+                .markdownTableBackgroundStyle(
+                    .alternatingRows(Color.byeByeSurface, Color.byeByeSurfaceContainerHighest)
+                )
+                .markdownMargin(top: 0, bottom: 12)
+        }
 }

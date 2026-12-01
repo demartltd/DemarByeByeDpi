@@ -64,6 +64,12 @@
 		B10000000000000000000022 /* StrategyLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000022 /* StrategyLabView.swift */; };
 		B10000000000000000000023 /* ProxyTest in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000023 /* ProxyTest */; };
 		B10000000000000000000024 /* ByeDPIKit in Frameworks */ = {isa = PBXBuildFile; productRef = PKGPROD0000000000000003 /* ByeDPIKit */; };
+		B1000000000000000000002A /* FontAwesomeBrands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000029 /* FontAwesomeBrands.swift */; };
+		B1000000000000000000002B /* SettingsLinksStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000002A /* SettingsLinksStrip.swift */; };
+		B1000000000000000000002C /* AboutInfoSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000002B /* AboutInfoSheets.swift */; };
+		B1000000000000000000002D /* fa-brands-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000002C /* fa-brands-400.ttf */; };
+		B1000000000000000000002E /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = PKGPROD0000000000000004 /* MarkdownUI */; };
+		B1000000000000000000002F /* FirstRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000002D /* FirstRun.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -165,6 +171,11 @@
 		F40000000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		P40000000000000000000001 /* ByeByeDpiWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ByeByeDpiWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		P30000000000000000000001 /* ByeByeDpiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ByeByeDpiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000000000000000000029 /* FontAwesomeBrands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontAwesomeBrands.swift; sourceTree = "<group>"; };
+		F1000000000000000000002A /* SettingsLinksStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsLinksStrip.swift; sourceTree = "<group>"; };
+		F1000000000000000000002B /* AboutInfoSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutInfoSheets.swift; sourceTree = "<group>"; };
+		F1000000000000000000002C /* fa-brands-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fa-brands-400.ttf"; sourceTree = "<group>"; };
+		F1000000000000000000002D /* FirstRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstRun.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -173,6 +184,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B10000000000000000000024 /* ByeDPIKit in Frameworks */,
+				B1000000000000000000002E /* MarkdownUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -247,8 +259,17 @@
 				F100000000000000000000L1 /* Localizable.strings */,
 				F10000000000000000000023 /* ProxyTest */,
 				F10000000000000000000027 /* silent.wav */,
+				G1000000000000000000000F /* Fonts */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000F /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				F1000000000000000000002C /* fa-brands-400.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		G10000000000000000000005 /* Core */ = {
@@ -258,8 +279,17 @@
 				G10000000000000000000008 /* Utilities */,
 				G10000000000000000000009 /* Services */,
 				G1000000000000000000000E /* Legal */,
+				G10000000000000000000010 /* Icons */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000010 /* Icons */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000029 /* FontAwesomeBrands.swift */,
+			);
+			path = Icons;
 			sourceTree = "<group>";
 		};
 		G10000000000000000000006 /* Features */ = {
@@ -295,6 +325,7 @@
 			isa = PBXGroup;
 			children = (
 				F10000000000000000000006 /* AppState.swift */,
+				F1000000000000000000002D /* FirstRun.swift */,
 				F10000000000000000000018 /* AppLanguage.swift */,
 				F1000000000000000000000F /* TunnelConstants.swift */,
 				F10000000000000000000010 /* TunnelConfig.swift */,
@@ -339,6 +370,7 @@
 				F10000000000000000000016 /* CountryFlagView.swift */,
 				F10000000000000000000017 /* ByeByeBottomSheet.swift */,
 				F10000000000000000000028 /* DismissibleCLIField.swift */,
+				F1000000000000000000002A /* SettingsLinksStrip.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -347,6 +379,7 @@
 			isa = PBXGroup;
 			children = (
 				F1000000000000000000000E /* AboutView.swift */,
+				F1000000000000000000002B /* AboutInfoSheets.swift */,
 				F1000000000000000000001B /* DocumentsMenuSheet.swift */,
 				F1000000000000000000001C /* LegalDocumentView.swift */,
 			);
@@ -414,6 +447,7 @@
 			name = ByeByeDpi;
 			packageProductDependencies = (
 				PKGPROD0000000000000003 /* ByeDPIKit */,
+				PKGPROD0000000000000004 /* MarkdownUI */,
 			);
 			productName = ByeByeDpi;
 			productReference = P10000000000000000000001 /* ByeByeDpi.app */;
@@ -510,6 +544,7 @@
 			packageReferences = (
 				PKGREF00000000000000001 /* XCLocalSwiftPackageReference "Packages/ByeDPI" */,
 				PKGREF00000000000000002 /* XCRemoteSwiftPackageReference "Tun2SocksKit" */,
+				PKGREF00000000000000003 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
 			);
 			productRefGroup = G10000000000000000000003 /* Products */;
 			projectDirPath = "";
@@ -532,6 +567,7 @@
 				B1000000000000000000000A /* Localizable.strings in Resources */,
 				B10000000000000000000023 /* ProxyTest in Resources */,
 				B10000000000000000000028 /* silent.wav in Resources */,
+				B1000000000000000000002D /* fa-brands-400.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -562,6 +598,7 @@
 				B10000000000000000000004 /* AppTheme.swift in Sources */,
 				B10000000000000000000005 /* ByeByeNavigation.swift in Sources */,
 				B10000000000000000000006 /* AppState.swift in Sources */,
+				B1000000000000000000002F /* FirstRun.swift in Sources */,
 				B10000000000000000000007 /* HomeView.swift in Sources */,
 				B10000000000000000000008 /* SettingsView.swift in Sources */,
 				B1000000000000000000000B /* SettingsActionButton.swift in Sources */,
@@ -591,6 +628,9 @@
 				B10000000000000000000026 /* LabLiveActivity.swift in Sources */,
 				B10000000000000000000027 /* LabBackgroundKeepAlive.swift in Sources */,
 				B10000000000000000000029 /* DismissibleCLIField.swift in Sources */,
+				B1000000000000000000002A /* FontAwesomeBrands.swift in Sources */,
+				B1000000000000000000002B /* SettingsLinksStrip.swift in Sources */,
+				B1000000000000000000002C /* AboutInfoSheets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -972,6 +1012,14 @@
 				version = 5.14.4;
 			};
 		};
+		PKGREF00000000000000003 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/gonzalezreal/swift-markdown-ui";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.4.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -989,6 +1037,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = PKGREF00000000000000001 /* XCLocalSwiftPackageReference "Packages/ByeDPI" */;
 			productName = ByeDPIKit;
+		};
+		PKGPROD0000000000000004 /* MarkdownUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKGREF00000000000000003 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
+			productName = MarkdownUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
