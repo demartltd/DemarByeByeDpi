@@ -7,9 +7,20 @@ struct AppSettingsView: View {
     @State private var dns = TunnelConfig.dnsServer
     @State private var scores = StrategyScoreStore.load()
     @State private var language = AppLanguage.shared
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     #if os(macOS)
     @State private var showLanguagePicker = false
     #endif
+
+    private var topPadding: CGFloat {
+        #if os(iOS)
+        horizontalSizeClass == .regular ? 8 : 16
+        #else
+        16
+        #endif
+    }
 
     var body: some View {
         ScrollView {
@@ -37,13 +48,14 @@ struct AppSettingsView: View {
                 dnsCard
             }
             .padding(.horizontal, 16)
-            .padding(.top, 16)
+            .padding(.top, topPadding)
             .padding(.bottom, 20)
         }
         .scrollDismissesKeyboard(.interactively)
+        #if os(iOS)
+        .contentMargins(.top, 0, for: .scrollContent)
+        #endif
         .background(Color.byeByeSurface.ignoresSafeArea())
-        .navigationTitle(String(localized: "Settings"))
-        .navigationBarTitleDisplayMode(.inline)
         .onAppear { reload() }
         .onChange(of: appState.lab.scoresEpoch) { _, _ in
             scores = StrategyScoreStore.load()

@@ -13,5 +13,11 @@ struct SettingsView: View {
             }
         }
         .background(Color.byeByeSurface.ignoresSafeArea())
+        // Root chrome: keep title for back/history, hide bar (iPad top tabs + bar = huge gap).
+        .navigationTitle(String(localized: "Settings"))
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
+        #endif
     }
 }

@@ -4,13 +4,19 @@
 .idea/
 
 # Release secrets (copy from VPN scripts/ locally — never commit)
-scripts/.env
-scripts/AuthKey_*.p8
-scripts/*.p12
+.env
+**/.env
+*.p8
+*.p12
+*.mobileprovision
+
+# App Store marketing screenshots / FigCraft exports
+scripts/images/
 
 # Xcode / build / App Store packages
 build/
 DerivedData/
+*.xcarchive/
 *.xcuserstate
 xcuserdata/
 *.xccheckout

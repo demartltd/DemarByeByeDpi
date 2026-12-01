@@ -7,12 +7,28 @@ struct AboutView: View {
     @State private var showCredits = false
     @State private var showDocumentsMenu = false
     @State private var documentRoute: LegalDocument?
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
+
+    private var topPadding: CGFloat {
+        #if os(iOS)
+        horizontalSizeClass == .regular ? 24 : 64
+        #else
+        64
+        #endif
+    }
 
     var body: some View {
         Group {
             if isActive { activeContent } else { Color.clear }
         }
         .background(Color.byeByeSurface.ignoresSafeArea())
+        .navigationTitle(String(localized: "About"))
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
+        #endif
         .byeByeBottomSheet(isPresented: $showHowItWorks, expandsToLarge: true) {
             HowItWorksSheet(onClose: { showHowItWorks = false })
         }
@@ -82,8 +98,11 @@ struct AboutView: View {
                 .frame(maxWidth: .infinity)
             }
             .padding(.horizontal, 16)
-            .padding(.top, 64)
+            .padding(.top, topPadding)
             .padding(.bottom, 20)
         }
+        #if os(iOS)
+        .contentMargins(.top, 0, for: .scrollContent)
+        #endif
     }
 }
